@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #f2efea;
+  --surface: #ebe6df;
+  --surface-2: #e5dfd7;
+  --surface-3: #ddd6cd;
+  --line: rgb(135 119 108 / 0.22);
+  --line-strong: rgb(135 119 108 / 0.45);
+  --line-btn: rgb(135 119 108 / 0.35);
+  --fg: #090909;
+  --muted: #6e6056;
+  --subtle: #87776c;
+  --primary: #090909;
+  --primary-fg: #f2efea;
+  --primary-hover: #1b1816;
+  --ok: #4d7a5c;
+  --ok-bg: rgb(111 155 126 / 0.12);
+  --ok-line: rgb(111 155 126 / 0.28);
+  --hero-glow: rgb(135 119 108 / 0.09);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #090909;
+  --surface: #141211;
+  --surface-2: #1b1816;
+  --surface-3: #1d1917;
+  --line: rgb(135 119 108 / 0.22);
+  --line-strong: rgb(135 119 108 / 0.45);
+  --line-btn: rgb(135 119 108 / 0.35);
+  --fg: #f2efea;
+  --muted: #b5a9a0;
+  --subtle: #87776c;
+  --primary: #f2efea;
+  --primary-fg: #090909;
+  --primary-hover: #e5dfd7;
+  --ok: #6f9b7e;
+  --ok-bg: rgb(111 155 126 / 0.1);
+  --ok-line: rgb(111 155 126 / 0.28);
+  --hero-glow: rgb(135 119 108 / 0.09);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-line-btn: var(--line-btn);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary-hover: var(--primary-hover);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-ok-line: var(--ok-line);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+dialog::backdrop {
+  background: rgb(9 9 9 / 0.85);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    transition:
+      opacity 400ms ease-out,
+      transform 400ms ease-out;
+  }
+
+  .js [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
